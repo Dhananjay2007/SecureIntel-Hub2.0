@@ -1,0 +1,37 @@
+{
+    "name": "secureintel-hub",
+    "version": "1.0.0",
+    "description": "NTRO SecureIntel Hub - Centralized Vulnerability Detection and Intelligent Query Platform",
+    "main": "electron-app/src/main/main.cjs",
+    "scripts": {
+        "start": "electron .",
+        "dev": "concurrently \"npm run start-python\" \"npm run start-nodejs\" \"npm run start-electron\"",
+        "start-python": "cd backend/python && python -m uvicorn src.main:app --reload --port 8000",
+        "start-nodejs": "cd backend/nodejs && npm start",
+        "start-electron": "electron electron-app/src/main/main.cjs",
+        "build": "electron-builder",
+        "test": "jest",
+        "lint": "eslint .",
+        "security-scan": "npm audit && safety check"
+    },
+    "keywords": [
+        "cybersecurity",
+        "vulnerability",
+        "scanning",
+        "NTRO",
+        "intelligence"
+    ],
+    "author": "NTRO SecureIntel Team",
+    "license": "MIT",
+    "devDependencies": {
+        "electron": "^27.0.0",
+        "electron-builder": "^24.6.4",
+        "concurrently": "^8.2.2",
+        "jest": "^29.7.0",
+        "eslint": "^8.50.0"
+    },
+    "dependencies": {
+        "axios": "^1.5.0",
+        "ws": "^8.14.2"
+    }
+}
